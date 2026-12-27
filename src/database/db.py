@@ -114,3 +114,10 @@ def get_student_attendance(student_id):
     ).eq('student_id', student_id).execute()
 
     return response.data
+
+
+
+def create_attendance(logs):
+    response = supabase.table('attendance_logs').insert(logs).execute()
+    return response.data
+    

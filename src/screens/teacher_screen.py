@@ -21,6 +21,8 @@ import pandas as pd
 import numpy as np
 from src.database.config import supabase
 from datetime import datetime
+
+from src.components.dialog_attendance_results import attendance_results_dialog
 def teacher_screen():
     style_background_dashboard()
     style_base_layout()
@@ -220,6 +222,16 @@ for node in enrolled_students:
     })
 
 attendance_result_dialog(pd.DataFrame(results), attendance_to_log)
+
+
+with c3:
+    if st.button(
+        'Use Voice Attendance',
+        type='primary',
+        width='stretch',
+        icon=':material/mic:'
+    ):
+        voice_attendance_dialog()
 
 
 
