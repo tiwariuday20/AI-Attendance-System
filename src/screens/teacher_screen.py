@@ -13,6 +13,7 @@ from src.database.db import (
     teacher_login,
 )
 from src.components.dialog_create_subject import create_subject_dialog
+from src.components.dialog_share_subject import share_subject_dialog
 
 def teacher_screen():
     style_background_dashboard()
@@ -112,12 +113,21 @@ def teacher_tab_manage_subjects():
                 ("📚", "Classes", sub['total_classes'])
             ]
 
+            def share_subject(name=sub['name'], code=sub['subject_code']):
+                if st.button(
+                    f"Share Code: {code}",
+                    key=f"share_subject_{code}",
+                    icon=':material/share:'
+                ):
+                    share_subject_dialog(name, code)
+
             st.space()
             subject_card(
                 name=sub['name'],
                 code=sub['subject_code'],
                 section=sub['section'],
                 stats=stats,
+                footer_callback=share_subject,
             )
     else:
         st.info("NO SUBJECTS FOUND, CREATE ONE ABOVE")
