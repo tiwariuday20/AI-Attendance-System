@@ -7,7 +7,13 @@ from PIL import Image
 import numpy as np
 from src.pipelines.face_piplines import predict_attendance , get_face_embeddings ,train_classifier
 from src.pipelines.voice_pipline import get_voice_embedding
-from src.database.db import get_student_subject, get_student_attendance, unenroll_student_to_subject
+from src.database.db import (
+    create_student,
+    get_all_students,
+    get_student_subject,
+    get_student_attendance,
+    unenroll_student_to_subject,
+)
 from src.components.subject_card import subject_card
 import time
 from src.components.dialog_enroll import enroll_dialog
