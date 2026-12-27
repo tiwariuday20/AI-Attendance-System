@@ -1,9 +1,6 @@
 
 import streamlit as st
-from src.database.db import enroll_student_to_subject
-from src.database.config import supabase
-
-import time
+from PIL import Image
 
 
 @st.dialog("Capture or upload photos")
@@ -13,6 +10,8 @@ def add_photos_dialog():
 
     if 'photo_tab' not in st.session_state:
         st.session_state.photo_tab = 'camera'
+    if 'attendance_images' not in st.session_state:
+        st.session_state.attendance_images = []
 
     t1, t2 = st.columns(2)
 
@@ -37,24 +36,23 @@ def add_photos_dialog():
             st.toast('Photo Captured')
             st.rerun()
 
-    
-if st.session_state.photo_tab == 'upload':
-    uploaded_files = st.file_uploader(
-        'choose image files',
-        type=['jpg', 'png', 'jpeg'],
-        accept_multiple_files=True,
-        key='dialog_upload'
-    )
-      
-    if uploaded_files:
+    if st.session_state.photo_tab == 'upload':
+        uploaded_files = st.file_uploader(
+            'Choose image files',
+            type=['jpg', 'png', 'jpeg'],
+            accept_multiple_files=True,
+            key='dialog_upload'
+        )
+
+        if uploaded_files:
             for f in uploaded_files:
                 st.session_state.attendance_images.append(Image.open(f))
 
             st.toast('Photo Uploaded Successfully')
             st.rerun()
 
-    st.divider()
+        st.divider()
 
-    if st.button('Done', type='primary', width='stretch'):
-        st.rerun()
+        if st.button('Done', type='primary', width='stretch'):
+            st.rerun()
 
