@@ -58,12 +58,15 @@ def get_trained_model():
     if len(X) == 0:
         return None
 
-    clf = SVC(kernel='linear', probability=True, class_weight='balanced')
+    clf = None
+    if len(set(y)) >= 2:
+        clf = SVC(kernel='linear', probability=True, class_weight='balanced')
+        try:
+            clf.fit(X, y)
+        except ValueError:
+            return None
 
-    try:
-        clf.fit(X, y)
-    except ValueError:
-        pass
+    return {'clf': clf, 'X': X, 'y': y}
 
 
 def train_classifier():

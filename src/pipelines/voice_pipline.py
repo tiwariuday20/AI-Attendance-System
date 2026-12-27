@@ -38,8 +38,8 @@ def identify_speaker(new_embedding, candidates_dict, threshold=0.65):
             similarity = np.dot(new_embedding, stored_embedding)
 
             if similarity > best_score:
-                        best_score = similarity
-        best_sid = sid
+                best_score = similarity
+                best_sid = sid
 
     if best_score >= threshold:
         return best_sid, best_score
